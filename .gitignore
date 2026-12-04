@@ -1,0 +1,21 @@
+# build output
+*.o
+*.so
+*.bc
+*.dylib
+/tmp_check/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# local secrets / credentials
+/client_creds
+*.env
+.env*
+
+# editors
+.vscode/
+.idea/
+.positron/
