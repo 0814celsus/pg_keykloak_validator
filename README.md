@@ -7,7 +7,6 @@
 - **Strict claim checks** on both paths: `iss`, `aud`/`azp`, `typ=Bearer`, `exp` and `nbf`.
 - **Role check in the validator:** the requested role must match the token identity, and SUPERUSER and BYPASSRLS roles are refused by default. This makes `delegate_ident_mapping=1` safe.
 - **Token claims for row-level security:** Keycloak groups, realm roles and selected claims (for example `department`) become read-only session variables.
-- [`ducklake_rls/`](ducklake_rls/) applies tag-driven RLS to a [DuckLake](https://ducklake.select) catalog stored in PostgreSQL.
 
 > **Status: experimental.** The module passes a black-box attack suite ([`test/security/`](test/security/)) on PostgreSQL 18.7 and 19.0, but it has not had an independent security audit. Review it before production use.
 
@@ -158,8 +157,6 @@ CREATE POLICY by_dept ON reports
 
 Table owners, superusers and BYPASSRLS roles skip RLS. That is why the validator refuses OAuth logins to SUPERUSER and BYPASSRLS roles. Superusers can still change these variables.
 
-For tag-based schema, table and column visibility in a DuckLake catalog, see [`ducklake_rls/`](ducklake_rls/).
-
 ## 7. Parameter reference
 
 All parameters can be reloaded without a restart (`SELECT pg_reload_conf()`).
@@ -194,8 +191,6 @@ All parameters can be reloaded without a restart (`SELECT pg_reload_conf()`).
 ```bash
 make test-security PG_BINDIR=/usr/lib/postgresql/18/bin
 ```
-
-[`ducklake_rls/test_ducklake_rls.sh`](ducklake_rls/test_ducklake_rls.sh) tests the DuckLake RLS layer end to end, from DuckDB through OAuth.
 
 ## 10. Troubleshooting
 
